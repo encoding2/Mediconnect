@@ -1,0 +1,48 @@
+<div class="form-container">
+  <h2>Register</h2>
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <label>Username <input formControlName="username"></label>
+    <small *ngIf="registrationForm.get('username')?.invalid && registrationForm.get('username')?.touched">Username is required, with no special characters.</small>
+
+    <label>Password <input type="password" formControlName="password"></label>
+    <small *ngIf="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched">Use at least 8 characters, with a capital letter and a number.</small>
+
+    <label>Role
+      <select formControlName="role" (change)="onRoleChange($event)">
+        <option value="">Select role</option>
+        <option value="DOCTOR">DOCTOR</option>
+        <option value="PATIENT">PATIENT</option>
+      </select>
+    </label>
+    <small *ngIf="registrationForm.get('role')?.invalid && registrationForm.get('role')?.touched">Role is required.</small>
+
+    <label>Full Name <input formControlName="fullName"></label>
+    <small *ngIf="registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched">Full name is required.</small>
+
+    <label>Contact Number <input formControlName="contactNumber"></label>
+    <small *ngIf="registrationForm.get('contactNumber')?.invalid && registrationForm.get('contactNumber')?.touched">Enter exactly 10 digits.</small>
+
+    <label>Email <input type="email" formControlName="email"></label>
+    <small *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched">Enter a valid email.</small>
+
+    <ng-container *ngIf="selectedRole === 'DOCTOR'">
+      <label>Specialty <input formControlName="specialty"></label>
+      <small *ngIf="registrationForm.get('specialty')?.invalid && registrationForm.get('specialty')?.touched">Specialty is required.</small>
+
+      <label>Years of Experience <input type="number" formControlName="yearsOfExperience"></label>
+      <small *ngIf="registrationForm.get('yearsOfExperience')?.invalid && registrationForm.get('yearsOfExperience')?.touched">Enter 0 or more.</small>
+    </ng-container>
+
+    <ng-container *ngIf="selectedRole === 'PATIENT'">
+      <label>Date of Birth <input type="date" formControlName="dateOfBirth"></label>
+      <small *ngIf="registrationForm.get('dateOfBirth')?.invalid && registrationForm.get('dateOfBirth')?.touched">Date of birth is required.</small>
+
+      <label>Address <input formControlName="address"></label>
+      <small *ngIf="registrationForm.get('address')?.invalid && registrationForm.get('address')?.touched">Address is required.</small>
+    </ng-container>
+
+    <button type="submit">Register</button>
+  </form>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>
