@@ -1,0 +1,16 @@
+<form class="card" (ngSubmit)="onSubmit()" novalidate>
+  <h2>Create Patient</h2>
+
+  <label>Patient ID <input type="number" name="patientId" [(ngModel)]="patient.patientId"></label>
+  <label>Full Name <input type="text" name="fullName" [(ngModel)]="patient.fullName"></label>
+  <label>Date of Birth <input type="date" name="dateOfBirth" [(ngModel)]="patient.dateOfBirth"></label>
+  <label>Contact Number <input type="text" name="contactNumber" [(ngModel)]="patient.contactNumber"></label>
+  <label>Email <input type="email" name="email" [(ngModel)]="patient.email"></label>
+  <label>Address <input type="text" name="address" [(ngModel)]="patient.address"></label>
+
+  <button type="submit">Submit</button>
+  <button type="button" (click)="resetForm()">Reset</button>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</form>

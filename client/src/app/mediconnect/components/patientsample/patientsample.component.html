@@ -1,0 +1,10 @@
+<div class="patient-container">
+    <h2>Patient Details</h2>
+    <p>patientId: {{ patient.patientId }}</p>
+    <p>fullName: {{ patient.fullName }}</p>
+    <p>dateOfBirth: {{ patient.dateOfBirth | date:'yyyy-MM-dd' }}</p>
+    <p>contactNumber: {{ patient.contactNumber }}</p>
+    <p>email: {{ patient.email }}</p>
+    <p>address: {{ patient.address }}</p>
+    <button type="button" (click)="logPatientAttributes()">Log Patient Attributes</button>
+</div>
