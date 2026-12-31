@@ -9,8 +9,9 @@
         <small *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">Use at least 8
             characters, with a capital letter and a number.</small>
 
-        <button type="submit">Login</button>
+        <button type="submit" [disabled]="loginForm.invalid">Login</button>
     </form>
+    <p>New user? <a routerLink="/auth/registration" href="/auth/registration">Register</a></p>
     <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
     <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
 </div>
